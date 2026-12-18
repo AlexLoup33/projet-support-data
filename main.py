@@ -15,21 +15,23 @@ def main():
     # Check if command is correct
     argc = len(sys.argv)
 
-    if (argc < 3):
+    if (argc < 4):
         print(f"Usage: submit-spark --master yarn darshan.py <arg1> <arg2> <argN> <output_path>")
         exit(1)
 
     # Retrieve all arguments
     TRACES_PATH = Path(sys.argv[1])
+    JOBS = sys.argv[2:-1]
     OUTPUT_PATH = Path(sys.argv[argc-1])
-    JOBS = []
-    for i in range(1, argc-1):
-        JOBS.append(sys.argv[i])
 
 
     start = timer()
 
-    # TODO: Le travail
+    apps_df = spark.read.parquet(TRACES_PATH)
+    jobs_df = spark.read.parquet(*JOBS)
+
+    apps_df.printSchema()
+    jobs_df.printSchema()
 
     end = timer()
     print(f"{end - start} seconds")
